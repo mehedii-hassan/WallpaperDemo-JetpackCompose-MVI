@@ -1,4 +1,4 @@
-package com.example.wallpaperdemocompose.presentation.model
+package com.example.wallpaperdemocompose.data.model
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize

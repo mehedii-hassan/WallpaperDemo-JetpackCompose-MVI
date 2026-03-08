@@ -5,14 +5,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.example.wallpaperdemocompose.navigation.Screen
 import com.example.wallpaperdemocompose.presentation.home.components.HomeTopBar
 import com.example.wallpaperdemocompose.presentation.home.components.WallpaperGrid
-import com.example.wallpaperdemocompose.presentation.home.components.WallpaperItem
-import com.example.wallpaperdemocompose.presentation.model.WallpaperUi
+import com.example.wallpaperdemocompose.data.model.WallpaperUi
 
 @Composable
 fun HomeScreen(

@@ -11,10 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.compose.rememberNavController
 import coil.compose.AsyncImage
-import com.example.wallpaperdemocompose.navigation.Screen
-import com.example.wallpaperdemocompose.presentation.model.WallpaperUi
+import com.example.wallpaperdemocompose.data.model.WallpaperUi
 
 @Composable
 fun WallpaperItem(
