@@ -11,6 +11,7 @@ fun AppNavHost(
     NavHost(
         navController = navController,
         startDestination = NavGraph.HOME,
+        route = NavGraph.ROOT
     ) {
         homeNavGraph(navController = navController)
     }
