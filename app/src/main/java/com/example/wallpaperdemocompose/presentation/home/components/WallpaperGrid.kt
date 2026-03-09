@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -14,6 +14,7 @@ import com.example.wallpaperdemocompose.data.model.WallpaperUi
 @Composable
 fun WallpaperGrid(
     wallpapers: List<WallpaperUi>,
+    onLoadMore: () -> Unit,
     onItemClick: (item: WallpaperUi) -> Unit
 ) {
 
@@ -23,10 +24,14 @@ fun WallpaperGrid(
         contentPadding = PaddingValues(8.dp)
     ) {
 
-        items(wallpapers) { wallpaper ->
+        itemsIndexed(wallpapers) { index, wallpaper ->
+
+            if (index >= wallpapers.size - 4) {
+                onLoadMore()
+            }
 
             WallpaperItem(
-                wallpaper,
+                item = wallpaper,
                 onItemClick = onItemClick
             )
         }
@@ -37,5 +42,5 @@ fun WallpaperGrid(
 @Preview(showBackground = true)
 @Composable
 fun WallpaperGridPreview() {
-    WallpaperGrid(listOf(WallpaperUi(), WallpaperUi(), WallpaperUi(), WallpaperUi(), WallpaperUi(), WallpaperUi()), {})
+    WallpaperGrid(listOf(WallpaperUi(), WallpaperUi(), WallpaperUi(), WallpaperUi(), WallpaperUi(), WallpaperUi()), {}, {})
 }

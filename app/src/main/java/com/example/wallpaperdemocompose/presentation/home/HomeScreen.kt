@@ -14,55 +14,37 @@ import com.example.wallpaperdemocompose.data.model.WallpaperUi
 
 @Composable
 fun HomeScreen(
-    navController: NavHostController
+    navController: NavHostController,
+    uiState: HomeUiState,
+    onEvent: (HomeIntent) -> Unit
 ) {
-
-    val wallpapers = listOf(
-        WallpaperUi("1", "https://picsum.photos/500/800", "John"),
-        WallpaperUi("2", "https://picsum.photos/500/801", "Alex"),
-        WallpaperUi("3", "https://picsum.photos/500/802", "David"),
-        WallpaperUi("4", "https://picsum.photos/500/803", "Sam"),
-        WallpaperUi("5", "https://picsum.photos/500/804", "Rock"),
-
-        WallpaperUi("1", "https://picsum.photos/500/800", "John"),
-        WallpaperUi("2", "https://picsum.photos/500/801", "Alex"),
-        WallpaperUi("3", "https://picsum.photos/500/802", "David"),
-        WallpaperUi("4", "https://picsum.photos/500/803", "Sam"),
-        WallpaperUi("5", "https://picsum.photos/500/804", "Rock"),
-
-        WallpaperUi("1", "https://picsum.photos/500/800", "John"),
-        WallpaperUi("2", "https://picsum.photos/500/801", "Alex"),
-        WallpaperUi("3", "https://picsum.photos/500/802", "David"),
-        WallpaperUi("4", "https://picsum.photos/500/803", "Sam"),
-        WallpaperUi("5", "https://picsum.photos/500/804", "Rock"),
-
-
-        )
 
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
 
         HomeTopBar()
-        WallpaperGrid(wallpapers, onItemClick = { item ->
-            //navController.navigate(Screen.Details.route)
-            navController.currentBackStackEntry
-                ?.savedStateHandle
-                ?.set("wallpaper", item)
 
-            navController.navigate(Screen.Details.route)
-        })
+        WallpaperGrid(
+            wallpapers = uiState.wallpapers,
 
-        /*        SearchBar()
+            onLoadMore = {
+                onEvent(HomeIntent.LoadMore)
+            },
 
-                CategoryRow()
+            onItemClick = { item ->
+                navController.currentBackStackEntry
+                    ?.savedStateHandle
+                    ?.set("wallpaper", item)
 
-                WallpaperGrid(wallpapers)*/
+                navController.navigate(Screen.Details.route)
+            }
+        )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun WallpaperItemPreview() {
-    HomeScreen(rememberNavController())
+    HomeScreen(rememberNavController(), HomeUiState(), {})
 }
