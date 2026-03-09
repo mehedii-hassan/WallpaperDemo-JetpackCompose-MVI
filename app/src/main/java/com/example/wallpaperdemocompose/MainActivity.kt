@@ -4,8 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.example.wallpaperdemocompose.navigation.MainBottomNavigation
 import com.example.wallpaperdemocompose.navigation.MainNavHost
 import com.example.wallpaperdemocompose.ui.theme.WallpaperDemoComposeTheme
 
@@ -16,10 +20,19 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WallpaperDemoComposeTheme {
-                // Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
                 navController = rememberNavController()
-                MainNavHost(navController)
-                //  }
+               // MainNavHost(navController)
+
+                Scaffold(
+                    bottomBar = { MainBottomNavigation(navController) }
+                ) { innerPadding ->
+                    MainNavHost(
+                        navController = navController,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+
             }
         }
     }
