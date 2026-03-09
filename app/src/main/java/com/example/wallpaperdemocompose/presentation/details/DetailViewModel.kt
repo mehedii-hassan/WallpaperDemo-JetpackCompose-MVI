@@ -2,6 +2,7 @@ package com.example.wallpaperdemocompose.presentation.details
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.application
@@ -49,6 +50,7 @@ class DetailViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private fun shareImage(imageUrl: String, imageName: String) {
+        Log.d("TAG","share image called")
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
             try {

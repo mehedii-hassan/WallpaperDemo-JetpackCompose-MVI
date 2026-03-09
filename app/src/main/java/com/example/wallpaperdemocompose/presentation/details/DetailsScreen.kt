@@ -88,7 +88,7 @@ fun DetailScreen(
             }
 
             uiState.errorMessage?.let { msg ->
-                //  Text(text = message, color = Color.Red, modifier = Modifier.padding(16.dp))
+                 // Text(text = message, color = Color.Red, modifier = Modifier.padding(16.dp))
             }
         }
     }

@@ -43,45 +43,6 @@ suspend fun downloadImageToCache(context: Context, imageUrl: String, fileName: S
     }
 }
 
-suspend fun saveCachedImageToGallery(context: Context, cacheUri: Uri, fileName: String) {
-    withContext(Dispatchers.IO) {
-        try {
-            val inputStream = context.contentResolver.openInputStream(cacheUri) ?: return@withContext
-
-            val values = ContentValues().apply {
-                put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
-                put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    put(MediaStore.Images.Media.IS_PENDING, 1)
-                }
-            }
-
-            val collection = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-            val uri = context.contentResolver.insert(collection, values) ?: return@withContext
-
-            context.contentResolver.openOutputStream(uri).use { out: OutputStream? ->
-                inputStream.copyTo(out!!)
-            }
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                values.clear()
-                values.put(MediaStore.Images.Media.IS_PENDING, 0)
-                context.contentResolver.update(uri, values, null, null)
-            }
-
-            withContext(Dispatchers.Main) {
-                Toast.makeText(context, "Saved to Gallery", Toast.LENGTH_SHORT).show()
-            }
-
-        } catch (e: Exception) {
-            e.printStackTrace()
-            withContext(Dispatchers.Main) {
-                Toast.makeText(context, "Failed to save image", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
-}
-
 suspend fun saveFileToGallery(context: Context, file: File, displayName: String) {
     withContext(Dispatchers.IO) {
         try {
@@ -115,15 +76,7 @@ suspend fun saveFileToGallery(context: Context, file: File, displayName: String)
         }
     }
 }
-// 3️⃣ Share cached image
-fun shareCachedImage(context: Context, cacheUri: Uri) {
-    val intent = Intent(Intent.ACTION_SEND).apply {
-        type = "image/*"
-        putExtra(Intent.EXTRA_STREAM, cacheUri)
-        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    }
-    context.startActivity(Intent.createChooser(intent, "Share Wallpaper"))
-}
+
 fun shareFile(context: Context, file: File) {
     val uri = FileProvider.getUriForFile(
         context,
@@ -136,7 +89,13 @@ fun shareFile(context: Context, file: File) {
         type = "image/*"
         putExtra(Intent.EXTRA_STREAM, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
-    context.startActivity(Intent.createChooser(intent, "Share Wallpaper"))
+    //context.startActivity(Intent.createChooser(intent, "Share Wallpaper"))
+    context.startActivity(
+        Intent.createChooser(intent, "Share Image")
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    )
+
 }
