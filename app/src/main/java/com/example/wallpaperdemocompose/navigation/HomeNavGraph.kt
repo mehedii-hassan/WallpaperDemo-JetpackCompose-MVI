@@ -14,7 +14,6 @@ import com.example.wallpaperdemocompose.data.model.WallpaperUi
 import com.example.wallpaperdemocompose.data.repository.WallpaperRepository
 import com.example.wallpaperdemocompose.network.RetrofitInstance
 import com.example.wallpaperdemocompose.presentation.details.DetailViewModel
-import com.example.wallpaperdemocompose.presentation.home.HomeIntent
 import com.example.wallpaperdemocompose.presentation.home.HomeViewModel
 import com.example.wallpaperdemocompose.presentation.home.HomeViewModelFactory
 
@@ -23,7 +22,7 @@ fun NavGraphBuilder.homeNavGraph(
 ) {
     navigation(
         startDestination = Screen.Home.route,
-        route = NavGraph.HOME
+        route = NavGraphRoutes.HOME
     ) {
         composable(
             route = Screen.Home.route

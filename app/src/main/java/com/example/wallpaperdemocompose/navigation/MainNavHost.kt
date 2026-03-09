@@ -5,14 +5,15 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 
 @Composable
-fun AppNavHost(
+fun MainNavHost(
     navController: NavHostController
 ) {
     NavHost(
         navController = navController,
-        startDestination = NavGraph.HOME,
-        route = NavGraph.ROOT
+        startDestination = NavGraphRoutes.HOME,
+        route = NavGraphRoutes.ROOT
     ) {
         homeNavGraph(navController = navController)
+        //homeNavGraph(navController = navController)
     }
 }

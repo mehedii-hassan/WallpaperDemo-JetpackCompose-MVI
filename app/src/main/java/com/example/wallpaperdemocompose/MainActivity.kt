@@ -6,7 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.example.wallpaperdemocompose.navigation.AppNavHost
+import com.example.wallpaperdemocompose.navigation.MainNavHost
 import com.example.wallpaperdemocompose.ui.theme.WallpaperDemoComposeTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
             WallpaperDemoComposeTheme {
                 // Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                 navController = rememberNavController()
-                AppNavHost(navController)
+                MainNavHost(navController)
                 //  }
             }
         }
