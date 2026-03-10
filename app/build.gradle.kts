@@ -63,5 +63,6 @@ dependencies {
 
     //splash
     implementation(libs.androidx.core.splashscreen)
+    implementation("com.airbnb.android:lottie-compose:6.1.0")
 
 }

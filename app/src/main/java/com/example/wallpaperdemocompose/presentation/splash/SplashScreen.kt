@@ -1,55 +1,49 @@
 package com.example.wallpaperdemocompose.presentation.splash
 
-import androidx.compose.animation.core.*
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
-import androidx.compose.ui.*
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import com.example.wallpaperdemocompose.R
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import com.airbnb.lottie.compose.*
+import com.example.wallpaperdemocompose.ui.theme.SplashBG
 
 @Composable
 fun SplashScreen(
-    onSplashFinished: () -> Unit
+    onAnimationFinished: () -> Unit
 ) {
-
-    var startAnimation by remember { mutableStateOf(false) }
-
-    val scale by animateFloatAsState(
-        targetValue = if (startAnimation) 1f else 0.5f,
-        animationSpec = tween(
-            durationMillis = 800,
-            easing = FastOutSlowInEasing
-        )
+    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.cycle))
+    val progress by animateLottieCompositionAsState(
+        composition = composition,
+        iterations = 1, // play only once
+        speed = 1.0f,
+        restartOnPlay = false,
+        isPlaying = true
     )
 
-    LaunchedEffect(true) {
-        startAnimation = true
-        delay(2000)
-        onSplashFinished()
+    // Check if animation finished
+    LaunchedEffect(progress) {
+        if (progress == 1f) {
+            onAnimationFinished()
+        }
     }
 
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize()
+            .background(SplashBG),
         contentAlignment = Alignment.Center
     ) {
-
-        Image(
-            painter = painterResource(R.drawable.ic_launcher_foreground),
-            contentDescription = "App Logo",
-            modifier = Modifier
-                .size(120.dp)
-                .scale(scale)
+        LottieAnimation(
+            composition = composition,
+            progress = progress
         )
     }
 }
 
-@Preview
+
+@Preview(showBackground = true)
 @Composable
 fun SplashScreenPreview() {
     SplashScreen({})

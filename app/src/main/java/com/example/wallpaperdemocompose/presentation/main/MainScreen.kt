@@ -12,14 +12,24 @@ import com.example.wallpaperdemocompose.presentation.splash.SplashScreen
 @Composable
 fun MainScreen() {
 
-    val navController = rememberNavController()
 
-    Scaffold(
-        bottomBar = { MainBottomNavigation(navController) }
-    ) { innerPadding ->
-        MainNavHost(
-            navController = navController,
-            modifier = Modifier.padding(innerPadding)
-        )
+    val navController = rememberNavController()
+    val scope = rememberCoroutineScope()
+
+    var showSplash by remember { mutableStateOf(true) }
+
+    if (showSplash) {
+        SplashScreen() {
+            showSplash = false
+        }
+    } else {
+        Scaffold(
+            bottomBar = { MainBottomNavigation(navController) }
+        ) { innerPadding ->
+            MainNavHost(
+                navController = navController,
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
     }
 }
