@@ -13,10 +13,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.WallpaperDemoCompose">
         <activity
-            android:name=".MainActivity"
+            android:name=".presentation.main.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.WallpaperDemoCompose">
+            android:theme="@style/Theme.WallpaperDemoCompose.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

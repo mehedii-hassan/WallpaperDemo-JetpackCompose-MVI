@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <group
+        android:name="icon_group"
+        android:pivotX="12"
+        android:pivotY="12">
+
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M12,2L2,7v10l10,5 10,-5V7z"/>
+
+    </group>
+
+</vector>
