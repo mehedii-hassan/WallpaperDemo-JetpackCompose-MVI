@@ -1,7 +1,9 @@
 package com.example.wallpaperdemocompose.navigation
 
+import android.app.Application
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraphBuilder
@@ -30,12 +32,12 @@ fun NavGraphBuilder.homeNavGraph(
             val repository = WallpaperRepository(RetrofitInstance.api, "wYuRr6zO9ZIoD66zdiwivt1FaWnUPj8q7aqUfTyP0hOWpgJKmldKdS9m")
 
             val viewModel: HomeViewModel = viewModel(
-                factory = HomeViewModelFactory(repository)
+                factory = HomeViewModelFactory(repository, LocalContext.current.applicationContext as Application)
             )
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-            HomeScreen(navController, uiState, onEvent = { it ->
-                viewModel.onIntent(it)
+            HomeScreen(navController, uiState, onEvent = { it, item ->
+                viewModel.onIntent(it, item)
             })
         }
 

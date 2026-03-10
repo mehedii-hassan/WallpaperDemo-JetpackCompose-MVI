@@ -11,6 +11,8 @@ data class HomeUiState(
     val isLoadingMore: Boolean = false,
 
     val error: String? = null,
+    val isDownloaded: Boolean = false,
+    val errorMessage: String? = null
    // val page: Int = 1
 
 
