@@ -12,7 +12,6 @@ import com.example.wallpaperdemocompose.presentation.splash.SplashScreen
 @Composable
 fun MainScreen() {
 
-
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
 
