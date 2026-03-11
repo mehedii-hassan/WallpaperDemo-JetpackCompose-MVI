@@ -3,13 +3,13 @@
 
     <style name="Theme.WallpaperDemoCompose" parent="android:Theme.Material.Light.NoActionBar" />
 
-    <!--<style name="Theme.WallpaperDemoCompose.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/black</item>
+    <style name="Theme.WallpaperDemoCompose.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#673AB7</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/Theme.WallpaperDemoCompose</item>
-    </style>-->
+    </style>
 
-    <style name="Theme.WallpaperDemoCompose.Splash" parent="Theme.SplashScreen">
+   <!-- <style name="Theme.WallpaperDemoCompose.Splash" parent="Theme.SplashScreen">
 
         <item name="windowSplashScreenBackground">#673AB7</item>
 
@@ -21,5 +21,5 @@
             @style/Theme.WallpaperDemoCompose
         </item>
 
-    </style>
+    </style>-->
 </resources>
